@@ -50,7 +50,7 @@ wss.on("connection", (ws, req) => {
   ws.on("message", (payload, binary) => {
     if (binary) {
       if (ws.role === "host" && ws.room?.controller) {
-        if (ws.room.controller.bufferedAmount < 128 * 1024) safeSend(ws.room.controller, payload, true);
+        if (ws.room.controller.bufferedAmount < 64 * 1024) safeSend(ws.room.controller, payload, true);
         else safeSend(ws, JSON.stringify({ type: "frame_ack" }));
       }
       return;
