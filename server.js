@@ -49,7 +49,10 @@ wss.on("connection", (ws, req) => {
   ws.on("pong", () => { ws.isAlive = true; });
   ws.on("message", (payload, binary) => {
     if (binary) {
-      if (ws.role === "host" && ws.room?.controller) safeSend(ws.room.controller, payload, true);
+      if (ws.role === "host" && ws.room?.controller) {
+        if (ws.room.controller.bufferedAmount < 512 * 1024) safeSend(ws.room.controller, payload, true);
+        else safeSend(ws, JSON.stringify({ type: "frame_ack" }));
+      }
       return;
     }
     let message;
@@ -77,7 +80,7 @@ wss.on("connection", (ws, req) => {
       safeSend(ws, JSON.stringify({ type: "connected" }));
       return safeSend(room.host, JSON.stringify({ type: "controller_connected" }));
     }
-    if (ws.role === "controller" && ["tap", "swipe", "global", "screen"].includes(message.type)) {
+    if (ws.role === "controller" && ["tap", "swipe", "global", "screen", "frame_ack"].includes(message.type)) {
       safeSend(ws.room?.host, JSON.stringify(message));
     }
   });
