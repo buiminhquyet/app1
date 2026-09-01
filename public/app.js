@@ -1,4 +1,4 @@
-const $=id=>document.getElementById(id),login=$("login"),remote=$("remote"),status=$("status"),canvas=$("screen"),ctx=canvas.getContext("2d");let socket,startPoint,connected=false;
+const $=id=>document.getElementById(id),login=$("login"),remote=$("remote"),status=$("status"),canvas=$("screen"),stage=$("screenStage"),ctx=canvas.getContext("2d");let socket,startPoint,connected=false,zoom=1;
 const setStatus=(text,type="")=>{status.className=`status ${type}`;status.querySelector("span").textContent=text};
 const wsUrl=()=>`${location.protocol==="https:"?"wss":"ws"}://${location.host}/ws`;
 const send=data=>{if(socket?.readyState===WebSocket.OPEN)socket.send(JSON.stringify(data))};
@@ -10,4 +10,6 @@ canvas.onpointerup=e=>{if(!startPoint)return;const end=point(e),distance=Math.hy
 document.querySelectorAll("[data-action]").forEach(button=>button.onclick=()=>send({type:"global",action:button.dataset.action}));
 function disconnect(){connected=false;socket?.close();socket=null;remote.classList.add("hidden");login.classList.remove("hidden");setStatus("Đã ngắt kết nối")}
 $("disconnect").onclick=disconnect;$("fullscreen").onclick=()=>document.documentElement.requestFullscreen?.();
+function applyZoom(){stage.style.width=`min(100%, ${Math.round(430*zoom)}px)`}
+$("zoomOut").onclick=()=>{zoom=Math.max(.55,zoom-.15);applyZoom()};$("zoomIn").onclick=()=>{zoom=Math.min(1.7,zoom+.15);applyZoom()};
 if("serviceWorker"in navigator)navigator.serviceWorker.register("/sw.js");

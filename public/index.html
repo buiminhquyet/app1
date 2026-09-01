@@ -10,6 +10,7 @@
   <title>QUYET Remote</title>
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/viewer.css">
 </head>
 <body>
   <main id="login" class="login-shell">
@@ -30,11 +31,13 @@
 
   <main id="remote" class="remote-shell hidden">
     <header><div><strong>QUYET Remote</strong><small id="remoteStatus">Đang kết nối</small></div><button id="disconnect" class="danger">Ngắt</button></header>
-    <section class="screen-wrap"><canvas id="screen"></canvas><div id="waiting">Đang chờ hình ảnh từ Android…</div></section>
+    <section class="screen-wrap"><div id="screenStage"><canvas id="screen"></canvas></div><div id="waiting">Đang chờ hình ảnh từ Android…</div></section>
     <nav>
       <button data-action="back" aria-label="Quay lại">‹</button>
       <button data-action="home" aria-label="Trang chủ">○</button>
       <button data-action="recents" aria-label="Ứng dụng gần đây">▢</button>
+      <button id="zoomOut" aria-label="Thu nhỏ">−</button>
+      <button id="zoomIn" aria-label="Phóng to">＋</button>
       <button id="fullscreen" aria-label="Toàn màn hình">⛶</button>
     </nav>
   </main>
