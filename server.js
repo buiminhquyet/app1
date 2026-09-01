@@ -54,7 +54,7 @@ wss.on("connection", (ws, req) => {
     let message;
     try { message = JSON.parse(payload.toString()); } catch { return; }
     if (message.type === "register" && message.role === "host") {
-      if (!/^\d{9}$/.test(message.code) || !/^\d{6,8}$/.test(message.pin)) return ws.close(1008, "invalid credentials");
+      if (!/^\d{6,12}$/.test(message.code) || !/^\d{6,8}$/.test(message.pin)) return ws.close(1008, "invalid credentials");
       const previous = rooms.get(message.code);
       previous?.host?.close(4001, "host replaced");
       const room = { host: ws, controller: null, pinHash: hash(message.pin) };
