@@ -8,6 +8,7 @@ function point(event){const r=canvas.getBoundingClientRect();return{x:Math.max(0
 canvas.onpointerdown=e=>{startPoint={...point(e),time:Date.now()};canvas.setPointerCapture(e.pointerId)};
 canvas.onpointerup=e=>{if(!startPoint)return;const end=point(e),distance=Math.hypot(end.x-startPoint.x,end.y-startPoint.y);if(distance<.015)send({type:"tap",x:end.x,y:end.y});else send({type:"swipe",x1:startPoint.x,y1:startPoint.y,x2:end.x,y2:end.y,duration:Math.min(1500,Math.max(150,Date.now()-startPoint.time))});startPoint=null};
 document.querySelectorAll("[data-action]").forEach(button=>button.onclick=()=>send({type:"global",action:button.dataset.action}));
+document.querySelectorAll("[data-screen]").forEach(button=>button.onclick=()=>send({type:"screen",action:button.dataset.screen}));
 function disconnect(){connected=false;socket?.close();socket=null;remote.classList.add("hidden");login.classList.remove("hidden");setStatus("Đã ngắt kết nối")}
 $("disconnect").onclick=disconnect;$("fullscreen").onclick=()=>document.documentElement.requestFullscreen?.();
 function applyZoom(){stage.style.width=`min(100%, ${Math.round(430*zoom)}px)`}

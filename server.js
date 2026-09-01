@@ -77,7 +77,7 @@ wss.on("connection", (ws, req) => {
       safeSend(ws, JSON.stringify({ type: "connected" }));
       return safeSend(room.host, JSON.stringify({ type: "controller_connected" }));
     }
-    if (ws.role === "controller" && ["tap", "swipe", "global"].includes(message.type)) {
+    if (ws.role === "controller" && ["tap", "swipe", "global", "screen"].includes(message.type)) {
       safeSend(ws.room?.host, JSON.stringify(message));
     }
   });
