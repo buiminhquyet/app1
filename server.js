@@ -83,6 +83,9 @@ wss.on("connection", (ws, req) => {
     if (ws.role === "controller" && ["tap", "swipe", "global", "screen", "frame_ack"].includes(message.type)) {
       safeSend(ws.room?.host, JSON.stringify(message));
     }
+    if (ws.role === "host" && ["host_status", "control_result"].includes(message.type)) {
+      safeSend(ws.room?.controller, JSON.stringify(message));
+    }
   });
   ws.on("close", () => {
     if (ws.role === "host" && rooms.get(ws.code)?.host === ws) rooms.delete(ws.code);
