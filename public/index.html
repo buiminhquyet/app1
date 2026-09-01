@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+  <meta name="theme-color" content="#10182f">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="QUYET Remote">
+  <title>QUYET Remote</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main id="login" class="login-shell">
+    <section class="brand"><div class="logo">QR</div><div><h1>QUYET Remote</h1><p>Điều khiển Android an toàn từ trình duyệt</p></div></section>
+    <section class="card">
+      <span class="eyebrow">KẾT NỐI THIẾT BỊ</span>
+      <h2>Máy Android của bạn</h2>
+      <p class="muted">Nhập mã và PIN đang hiển thị trong ứng dụng QUYET Remote Host.</p>
+      <label>Mã thiết bị</label>
+      <input id="code" inputmode="numeric" maxlength="11" autocomplete="off" placeholder="123 456 789">
+      <label>PIN truy cập</label>
+      <input id="pin" inputmode="numeric" maxlength="8" type="password" autocomplete="one-time-code" placeholder="••••••">
+      <button id="connect">Kết nối an toàn</button>
+      <div id="status" class="status"><i></i><span>Chưa kết nối</span></div>
+    </section>
+    <p class="legal">Phiên điều khiển được mã hóa bằng HTTPS/WSS và luôn hiển thị trên máy Android.</p>
+  </main>
+
+  <main id="remote" class="remote-shell hidden">
+    <header><div><strong>QUYET Remote</strong><small id="remoteStatus">Đang kết nối</small></div><button id="disconnect" class="danger">Ngắt</button></header>
+    <section class="screen-wrap"><canvas id="screen"></canvas><div id="waiting">Đang chờ hình ảnh từ Android…</div></section>
+    <nav>
+      <button data-action="back" aria-label="Quay lại">‹</button>
+      <button data-action="home" aria-label="Trang chủ">○</button>
+      <button data-action="recents" aria-label="Ứng dụng gần đây">▢</button>
+      <button id="fullscreen" aria-label="Toàn màn hình">⛶</button>
+    </nav>
+  </main>
+  <script src="/app.js" defer></script>
+</body>
+</html>

@@ -1,12 +1,39 @@
 import http from "node:http";
 import crypto from "node:crypto";
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { WebSocketServer, WebSocket } from "ws";
 
 const port = Number(process.env.PORT || 8080);
+const publicDir = path.join(path.dirname(fileURLToPath(import.meta.url)), "public");
+const staticFiles = {
+  "/": ["index.html", "text/html; charset=utf-8"],
+  "/app.js": ["app.js", "application/javascript; charset=utf-8"],
+  "/styles.css": ["styles.css", "text/css; charset=utf-8"],
+  "/manifest.webmanifest": ["manifest.webmanifest", "application/manifest+json"],
+  "/sw.js": ["sw.js", "application/javascript; charset=utf-8"]
+};
 const server = http.createServer((req, res) => {
   if (req.url === "/health") {
     res.writeHead(200, { "content-type": "application/json" });
     return res.end(JSON.stringify({ ok: true, service: "quyet-remote" }));
+  }
+  const target = staticFiles[req.url];
+  if (target) {
+    const [file, contentType] = target;
+    try {
+      const body = fs.readFileSync(path.join(publicDir, file));
+      res.writeHead(200, {
+        "content-type": contentType,
+        "cache-control": file === "index.html" ? "no-cache" : "public, max-age=3600",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "no-referrer",
+        "content-security-policy": "default-src 'self'; connect-src 'self' wss:; img-src 'self' blob: data:; style-src 'self'; script-src 'self'"
+      });
+      return res.end(body);
+    } catch { res.writeHead(500).end("Server asset error"); return; }
   }
   res.writeHead(404).end();
 });
